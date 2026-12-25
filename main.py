@@ -1,0 +1,27 @@
+import os
+from openai import OpenAI # Allow python to communicate with AI models
+from dotenv import load_dotenv
+print
+
+# load configuration from .env file
+load_dotenv() 
+
+# create a client to communicate with AI models cloud or local ollama
+client = OpenAI(
+    base_url=os.getenv("BASE_URL"),
+    api_key=os.getenv("API_KEY")
+)
+
+# Request to AI model / Send question to AI Model and Model will return AI generated response
+response=client.chat.completions.create(
+    model=os.getenv("MODEL"),
+    messages=[
+        {
+            "role":"user",
+            "content":"explain LLM transformer working in short"
+        }
+    ]
+)
+
+# print the response
+print(response.choices[0].message.content)
