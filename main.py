@@ -11,6 +11,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY")
 )
 
+messages_history = []
 
 while True:
 
@@ -20,16 +21,27 @@ while True:
         print("AI : Have a good day :) bye...")
         break
 
+    # Store user input / request
+    messages_history.append(
+        {
+            "role":"user",
+            "content":user_query
+        }
+    )
+    print("msg ",messages_history)
     # Request to AI model / Send question to AI Model and Model will return AI generated response
     response=client.chat.completions.create(
         model=os.getenv("MODEL"),
-        messages=[
-            {
-                "role":"user",
-                "content": user_query
-            }
-        ]
+        messages=messages_history
     )
 
     # print the response
     print("AI : ",response.choices[0].message.content)
+
+    # Store AI output / response
+    messages_history.append(
+        {
+            "role":"assistant",
+            "content":response.choices[0].message.content
+        }
+    )
