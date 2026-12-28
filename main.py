@@ -29,6 +29,7 @@ while True:
         }
     )
     print("msg ",messages_history)
+    
     # Request to AI model / Send question to AI Model and Model will return AI generated response
     response=client.chat.completions.create(
         model=os.getenv("MODEL"),
